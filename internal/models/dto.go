@@ -17,6 +17,7 @@ type UserResponse struct {
 	Description        *string   `json:"description,omitempty" example:"Senior researcher specializing in quantum computing"`
 	AvatarURL          *string   `json:"avatar_url,omitempty" example:"https://example.com/avatar.jpg"`
 	ResearchCategories []string  `json:"research_categories" validate:"required" example:"QuantumComputing,Qiskit,Cryogenics"`
+	Metadata           Metadata  `json:"metadata" validate:"required" swaggertype:"object"`
 	CreatedAt          time.Time `json:"created_at" validate:"required" example:"2026-01-01T12:00:00.00000+07:00"`
 	UpdatedAt          time.Time `json:"updated_at" validate:"required" example:"2026-01-01T12:00:00.00000+07:00"`
 } //	@name	UserResponse
@@ -32,6 +33,7 @@ type UserDetailResponse struct {
 	Description        *string   `json:"description,omitempty" example:"Senior researcher specializing in quantum computing"`
 	AvatarURL          *string   `json:"avatar_url,omitempty" example:"https://example.com/avatar.jpg"`
 	ResearchCategories []string  `json:"research_categories" validate:"required" example:"QuantumComputing,Qiskit,Cryogenics"`
+	Metadata           Metadata  `json:"metadata" validate:"required" swaggertype:"object"`
 	CreatedAt          time.Time `json:"created_at" validate:"required" example:"2026-01-01T12:00:00.00000+07:00"`
 	UpdatedAt          time.Time `json:"updated_at" validate:"required" example:"2026-01-01T12:00:00.00000+07:00"`
 } //	@name	UserDetailResponse
@@ -64,6 +66,8 @@ type CreateUserRequest struct {
 	Description        *string  `json:"description" example:"Senior researcher specializing in quantum computing"`
 	AvatarURL          *string  `json:"avatar_url" validate:"omitempty,url" example:"https://example.com/avatar.jpg"`
 	ResearchCategories []string `json:"research_categories" example:"QuantumComputing,Qiskit,Cryogenics"`
+	// Free-form JSON object defined by each consumer app; keys with null values are dropped
+	Metadata Metadata `json:"metadata" swaggertype:"object"`
 } //	@name	CreateUserRequest
 
 type UpdateUserRequest struct {
@@ -75,6 +79,8 @@ type UpdateUserRequest struct {
 	Description        *string  `json:"description" example:"Senior researcher specializing in quantum computing"`
 	AvatarURL          *string  `json:"avatar_url" validate:"omitempty,url" example:"https://example.com/avatar.jpg"`
 	ResearchCategories []string `json:"research_categories" example:"QuantumComputing,Qiskit,Cryogenics"`
+	// Merged into existing metadata by top-level key; a null value deletes that key
+	Metadata Metadata `json:"metadata" swaggertype:"object"`
 } //	@name	UpdateUserRequest
 
 // AddMemberRequest is the DTO for adding a user to an organization

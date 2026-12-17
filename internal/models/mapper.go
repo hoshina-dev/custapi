@@ -60,6 +60,7 @@ func (req *CreateUserRequest) ToDomain() (*User, error) {
 		AvatarURL:          req.AvatarURL,
 		ResearchCategories: req.ResearchCategories,
 	}
+	user.Metadata, _ = req.Metadata.Split()
 	return user, nil
 }
 
@@ -93,6 +94,7 @@ func (user *User) ToResponse() UserResponse {
 		Description:        user.Description,
 		AvatarURL:          user.AvatarURL,
 		ResearchCategories: user.ResearchCategories,
+		Metadata:           user.metadataOrEmpty(),
 		CreatedAt:          user.CreatedAt,
 		UpdatedAt:          user.UpdatedAt,
 	}
@@ -109,9 +111,17 @@ func (user *User) ToDetailResponse() UserDetailResponse {
 		Description:        user.Description,
 		AvatarURL:          user.AvatarURL,
 		ResearchCategories: user.ResearchCategories,
+		Metadata:           user.metadataOrEmpty(),
 		CreatedAt:          user.CreatedAt,
 		UpdatedAt:          user.UpdatedAt,
 	}
+}
+
+func (user *User) metadataOrEmpty() Metadata {
+	if user.Metadata == nil {
+		return Metadata{}
+	}
+	return user.Metadata
 }
 
 func (user *User) ToWithRoleResponse(role MemberRole) UserWithRoleResponse {

@@ -218,7 +218,7 @@ func (h *UserHandler) GetUserOrganizations(c *fiber.Ctx) error {
 // UpdateUser godoc
 //
 //	@Summary		Update a user
-//	@Description	Update an existing user by ID (partial updates supported)
+//	@Description	Update an existing user by ID (partial updates supported). metadata is merged by top-level key; set a key to null to delete it.
 //	@Tags			users
 //	@Accept			json
 //	@Produce		json

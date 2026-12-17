@@ -36,6 +36,7 @@ type User struct {
 	Description        *string
 	AvatarURL          *string
 	ResearchCategories pq.StringArray     `gorm:"type:text[];default:'{}'"`
+	Metadata           Metadata           `gorm:"type:jsonb"`
 	Organizations      []UserOrganization `gorm:"foreignKey:UserID"`
 	CreatedAt          time.Time          `gorm:"autoCreateTime"`
 	UpdatedAt          time.Time          `gorm:"autoUpdateTime"`

@@ -959,7 +959,7 @@ const docTemplate = `{
                 }
             },
             "patch": {
-                "description": "Update an existing user by ID (partial updates supported)",
+                "description": "Update an existing user by ID (partial updates supported). metadata is merged by top-level key; set a key to null to delete it.",
                 "consumes": [
                     "application/json"
                 ],
@@ -1210,6 +1210,10 @@ const docTemplate = `{
                     "type": "string",
                     "example": "user@example.com"
                 },
+                "metadata": {
+                    "description": "Free-form JSON object defined by each consumer app; keys with null values are dropped",
+                    "type": "object"
+                },
                 "name": {
                     "type": "string",
                     "maxLength": 255,
@@ -1425,6 +1429,10 @@ const docTemplate = `{
                     "type": "string",
                     "example": "user@example.com"
                 },
+                "metadata": {
+                    "description": "Merged into existing metadata by top-level key; a null value deletes that key",
+                    "type": "object"
+                },
                 "name": {
                     "type": "string",
                     "maxLength": 255,
@@ -1461,6 +1469,7 @@ const docTemplate = `{
                 "created_at",
                 "email",
                 "id",
+                "metadata",
                 "name",
                 "research_categories",
                 "role",
@@ -1486,6 +1495,9 @@ const docTemplate = `{
                 "id": {
                     "type": "string",
                     "example": "550e8400-e29b-41d4-a716-446655440000"
+                },
+                "metadata": {
+                    "type": "object"
                 },
                 "name": {
                     "type": "string",
@@ -1554,6 +1566,7 @@ const docTemplate = `{
                 "created_at",
                 "email",
                 "id",
+                "metadata",
                 "name",
                 "research_categories",
                 "role",
@@ -1579,6 +1592,9 @@ const docTemplate = `{
                 "id": {
                     "type": "string",
                     "example": "550e8400-e29b-41d4-a716-446655440000"
+                },
+                "metadata": {
+                    "type": "object"
                 },
                 "name": {
                     "type": "string",
@@ -1634,6 +1650,7 @@ const docTemplate = `{
                 "created_at",
                 "email",
                 "id",
+                "metadata",
                 "name",
                 "research_categories",
                 "role",
@@ -1667,6 +1684,9 @@ const docTemplate = `{
                         }
                     ],
                     "example": "user"
+                },
+                "metadata": {
+                    "type": "object"
                 },
                 "name": {
                     "type": "string",

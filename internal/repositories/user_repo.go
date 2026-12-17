@@ -6,6 +6,7 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/hoshina-dev/custapi/internal/models"
+	"github.com/lib/pq"
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 )
@@ -17,7 +18,7 @@ type UserRepository interface {
 	FindByEmail(ctx context.Context, email string) (*models.User, error)
 	FindAll(ctx context.Context) ([]models.User, error)
 	FindUserOrganizations(ctx context.Context, userID uuid.UUID) ([]models.UserOrganization, error)
-	Update(ctx context.Context, user *models.User) error
+	Update(ctx context.Context, user *models.User, metadataPatch models.Metadata) error
 	Delete(ctx context.Context, id uuid.UUID) error
 	Search(ctx context.Context, query string, limit int) ([]models.User, error)
 }
@@ -82,8 +83,20 @@ func (r *userRepository) FindUserOrganizations(ctx context.Context, userID uuid.
 	return memberships, err
 }
 
-func (r *userRepository) Update(ctx context.Context, user *models.User) error {
-	return r.db.WithContext(ctx).Model(user).Clauses(clause.Returning{}).Updates(user).Error
+// Update applies non-zero fields of user. metadataPatch is merged into the stored
+// metadata in SQL so concurrent writers touching different keys don't clobber each other.
+func (r *userRepository) Update(ctx context.Context, user *models.User, metadataPatch models.Metadata) error {
+	return r.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		if metadataPatch != nil {
+			set, del := metadataPatch.Split()
+			err := tx.Model(&models.User{}).Where("id = ?", user.ID).
+				UpdateColumn("metadata", gorm.Expr("(metadata || ?::jsonb) - ?::text[]", set, pq.Array(del))).Error
+			if err != nil {
+				return err
+			}
+		}
+		return tx.Model(user).Clauses(clause.Returning{}).Updates(user).Error
+	})
 }
 
 func (r *userRepository) Delete(ctx context.Context, id uuid.UUID) error {

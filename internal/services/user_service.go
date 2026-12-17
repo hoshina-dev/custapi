@@ -107,7 +107,7 @@ func (s *userService) Update(ctx context.Context, id uuid.UUID, req *models.Upda
 		return nil, err
 	}
 
-	return updatedUser, s.userRepo.Update(ctx, updatedUser)
+	return updatedUser, s.userRepo.Update(ctx, updatedUser, req.Metadata)
 }
 
 func (s *userService) Delete(ctx context.Context, id uuid.UUID) error {

@@ -52,6 +52,10 @@ definitions:
       email:
         example: user@example.com
         type: string
+      metadata:
+        description: Free-form JSON object defined by each consumer app; keys with
+          null values are dropped
+        type: object
       name:
         example: John Doe
         maxLength: 255
@@ -209,6 +213,10 @@ definitions:
       email:
         example: user@example.com
         type: string
+      metadata:
+        description: Merged into existing metadata by top-level key; a null value
+          deletes that key
+        type: object
       name:
         example: John Doe
         maxLength: 255
@@ -248,6 +256,8 @@ definitions:
       id:
         example: 550e8400-e29b-41d4-a716-446655440000
         type: string
+      metadata:
+        type: object
       name:
         example: John Doe
         type: string
@@ -276,6 +286,7 @@ definitions:
     - created_at
     - email
     - id
+    - metadata
     - name
     - research_categories
     - role
@@ -313,6 +324,8 @@ definitions:
       id:
         example: 550e8400-e29b-41d4-a716-446655440000
         type: string
+      metadata:
+        type: object
       name:
         example: John Doe
         type: string
@@ -341,6 +354,7 @@ definitions:
     - created_at
     - email
     - id
+    - metadata
     - name
     - research_categories
     - role
@@ -375,6 +389,8 @@ definitions:
         allOf:
         - $ref: '#/definitions/MemberRole'
         example: user
+      metadata:
+        type: object
       name:
         example: John Doe
         type: string
@@ -403,6 +419,7 @@ definitions:
     - created_at
     - email
     - id
+    - metadata
     - name
     - research_categories
     - role
@@ -1056,7 +1073,8 @@ paths:
     patch:
       consumes:
       - application/json
-      description: Update an existing user by ID (partial updates supported)
+      description: Update an existing user by ID (partial updates supported). metadata
+        is merged by top-level key; set a key to null to delete it.
       parameters:
       - description: User ID (UUID)
         in: path
